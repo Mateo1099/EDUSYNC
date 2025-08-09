@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Escolares - EduSync</title>
+    <link rel="stylesheet" href="styles/eventos.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>EduSync</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="sidebar-menu">
+                <li><a href="DashboardAlumnos.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+                <li><a href="cursos.html"><i class="fas fa-book"></i><span>Mis Cursos</span></a></li>
+                <li><a href="tareas.html"><i class="fas fa-tasks"></i><span>Tareas</span></a></li>
+                <li><a href="calificaciones.html"><i class="fas fa-chart-line"></i><span>Calificaciones</span></a></li>
+                <li><a href="mensajes.html"><i class="fas fa-envelope"></i><span>Mensajes</span></a></li>
+                <li><a href="biblioteca.html"><i class="fas fa-book-open"></i><span>Biblioteca</span></a></li>
+                <li class="active"><a href="eventos.html"><i class="fas fa-calendar-alt"></i><span>Eventos</span></a></li>
+                <li><a href="horarios.html"><i class="fas fa-clock"></i><span>Horarios</span></a></li>
+                <li><a href="perfil.html"><i class="fas fa-user"></i><span>Perfil</span></a></li>
+                <li><a href="configuraciondeEduSync.html"><i class="fas fa-cog"></i><span>Configuración</span></a></li>
+                <li class="logout"><a href="login.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content" id="mainContent">
+        <!-- Header superior -->
+        <header class="page-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h1><i class="fas fa-calendar-alt"></i> Eventos Escolares</h1>
+                    <p>Descubre y participa en las actividades de tu institución</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="createEventBtn">
+                        <i class="fas fa-plus"></i> Crear Evento
+                    </button>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" title="Vista de cuadrícula">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" title="Vista de lista">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button class="view-btn" data-view="calendar" title="Vista de calendario">
+                            <i class="fas fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="notifications">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <div class="profile-dropdown">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Perfil" class="profile-img">
+                        <span class="profile-name">Juan Pérez</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros y búsqueda -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchEvents" placeholder="Buscar eventos...">
+                </div>
+                
+                <div class="filter-group">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="academico">Académico</option>
+                        <option value="deportivo">Deportivo</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="social">Social</option>
+                        <option value="conferencia">Conferencia</option>
+                        <option value="taller">Taller</option>
+                    </select>
+                    
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="proximo">Próximos</option>
+                        <option value="en-curso">En curso</option>
+                        <option value="finalizado">Finalizados</option>
+                    </select>
+                    
+                    <select id="dateFilter" class="filter-select">
+                        <option value="">Todas las fechas</option>
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta semana</option>
+                        <option value="mes">Este mes</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-outline" id="clearFilters">
+                    <i class="fas fa-times"></i> Limpiar filtros
+                </button>
+            </div>
+        </section>
+
+        <!-- Estadísticas rápidas -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalEvents">24</h3>
+                        <p>Eventos totales</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="upcomingEvents">8</h3>
+                        <p>Próximos eventos</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="myEvents">5</h3>
+                        <p>Mis inscripciones</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="favoriteEvents">3</h3>
+                        <p>Eventos favoritos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenido principal de eventos -->
+        <section class="events-content">
+            <!-- Vista de cuadrícula (por defecto) -->
+            <div class="events-grid" id="eventsGrid">
+                <!-- Los eventos se cargarán dinámicamente aquí -->
+            </div>
+            
+            <!-- Vista de lista -->
+            <div class="events-list hidden" id="eventsList">
+                <!-- Los eventos se cargarán dinámicamente aquí -->
+            </div>
+            
+            <!-- Vista de calendario -->
+            <div class="events-calendar hidden" id="eventsCalendar">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentMonth">Enero 2024</h3>
+                        <button class="calendar-nav" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- El calendario se generará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estado de carga -->
+        <div class="loading-state hidden" id="loadingState">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <p>Cargando eventos...</p>
+        </div>
+
+        <!-- Estado vacío -->
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">
+                <i class="fas fa-calendar-times"></i>
+            </div>
+            <h3>No se encontraron eventos</h3>
+            <p>No hay eventos que coincidan con tus criterios de búsqueda.</p>
+            <button class="btn btn-primary" id="createFirstEvent">
+                <i class="fas fa-plus"></i> Crear primer evento
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal para crear/editar evento -->
+    <div class="modal hidden" id="eventModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Crear Nuevo Evento</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form class="modal-body" id="eventForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="eventTitle">Título del evento *</label>
+                        <input type="text" id="eventTitle" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventCategory">Categoría *</label>
+                        <select id="eventCategory" name="category" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="academico">Académico</option>
+                            <option value="deportivo">Deportivo</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="social">Social</option>
+                            <option value="conferencia">Conferencia</option>
+                            <option value="taller">Taller</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDate">Fecha *</label>
+                        <input type="date" id="eventDate" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventTime">Hora *</label>
+                        <input type="time" id="eventTime" name="time" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventLocation">Ubicación *</label>
+                        <input type="text" id="eventLocation" name="location" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventCapacity">Capacidad máxima</label>
+                        <input type="number" id="eventCapacity" name="capacity" min="1">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventDescription">Descripción</label>
+                    <textarea id="eventDescription" name="description" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventImage">Imagen del evento</label>
+                    <input type="file" id="eventImage" name="image" accept="image/*">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEvent">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="saveEvent">
+                        <i class="fas fa-save"></i> Guardar evento
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para detalles del evento -->
+    <div class="modal hidden" id="eventDetailsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="eventDetailsTitle">Detalles del Evento</h2>
+                <button class="modal-close" id="eventDetailsClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="eventDetailsContent">
+                <!-- El contenido se cargará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/eventos.js"></script>
+    <script src="scripts/api-integration.js"></script>
+</body>
+</html>

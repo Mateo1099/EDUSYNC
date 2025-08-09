@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    padding: 20px; /* Añadimos un padding básico al body */
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #FE4F2D, #57B4BA); /* Rojo anaranjado a azul verdoso */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    animation: backgroundShift 5s infinite alternate;
+    box-sizing: border-box; /* Asegura que el padding no afecte el alto total */
+}
+
+@keyframes backgroundShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.error-container {
+    text-align: center;
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    max-width: 450px; /* Ancho máximo para no ocupar demasiado en escritorios */
+    width: 90%; /* Ocupa un porcentaje del ancho en pantallas más pequeñas */
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+}
+
+.error-title {
+    font-size: 80px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.error-message {
+    font-size: 22px;
+    margin-bottom: 40px;
+    color: #f0f0f0;
+    line-height: 1.4; /* Mejora la legibilidad en textos más largos */
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column; /* Los botones se apilan verticalmente por defecto */
+    gap: 20px; /* Reducimos un poco el espacio entre botones */
+    width: 100%;
+}
+
+.retry-button,
+.home-link {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease-in-out;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.retry-button {
+    background-color: #FE4F2D; /* Fondo rojo anaranjado */
+    color: #fff;
+    border: 2px solid #FE4F2D;
+    box-shadow: 0 4px 6px rgba(254, 79, 45, 0.5);
+}
+
+.retry-button:hover {
+    background-color: #D34023; /* Tono más oscuro al pasar el ratón */
+    box-shadow: 0 8px 12px rgba(254, 79, 45, 0.7); /* Sombra más pronunciada al hacer hover */
+    transform: scale(1.05); /* Pequeña escala al hacer hover */
+}
+
+.home-link {
+    background-color: #57B4BA; /* Fondo azul verdoso */
+    color: #fff;
+    border: 2px solid #57B4BA;
+    box-shadow: 0 4px 6px rgba(87, 180, 186, 0.5);
+}
+
+.home-link:hover {
+    background-color: #4A9BA0; /* Tono más oscuro al pasar el ratón */
+    box-shadow: 0 8px 12px rgba(87, 180, 186, 0.7); /* Sombra más pronunciada al hacer hover */
+    transform: scale(1.05); /* Pequeña escala al hacer hover */
+}
+
+/* Media queries para adaptabilidad */
+
+/* Para pantallas más pequeñas (ancho máximo de 600px - tablets y móviles grandes) */
+@media (max-width: 600px) {
+    .error-container {
+        padding: 30px; /* Reducimos el padding del contenedor */
+        border-radius: 8px;
+    }
+
+    .error-title {
+        font-size: 60px; /* Reducimos el tamaño del título */
+        margin-bottom: 20px;
+    }
+
+    .error-message {
+        font-size: 18px; /* Reducimos el tamaño del mensaje */
+        margin-bottom: 30px;
+    }
+
+    .button-container {
+        gap: 15px; /* Reducimos el espacio entre botones */
+    }
+
+    .retry-button,
+    .home-link {
+        padding: 12px 24px; /* Reducimos el padding de los botones */
+        font-size: 18px;
+        border-radius: 8px;
+    }
+}
+
+/* Para pantallas aún más pequeñas (ancho máximo de 400px - móviles pequeños) */
+@media (max-width: 400px) {
+    .error-container {
+        padding: 20px; /* Reducimos aún más el padding */
+    }
+
+    .error-title {
+        font-size: 48px; /* Reducimos aún más el tamaño del título */
+        margin-bottom: 15px;
+    }
+
+    .error-message {
+        font-size: 16px; /* Reducimos aún más el tamaño del mensaje */
+        margin-bottom: 25px;
+    }
+
+    .retry-button,
+    .home-link {
+        padding: 10px 20px; /* Reducimos aún más el padding de los botones */
+        font-size: 16px;
+        border-radius: 6px;
+    }
+}

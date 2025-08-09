@@ -1,0 +1,173 @@
+/* Estilos generales */
+
+/* Hola
+    Este es un archivo CSS que define los estilos para una página de bienvenida.
+    Incluye estilos para el cuerpo, contenedor principal, logo, título y botón de inicio.
+    También incluye media queries para hacer la página responsive en diferentes tamaños de pantalla.
+    Se han añadido transiciones suaves para mejorar la experiencia del usuario al cargar la página. 
+
+*/
+
+
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    display: flex; /* Usamos flexbox para centrar el contenido */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    min-height: 100vh; /* Asegura que el body ocupe al menos el alto de la pantalla */
+    background: linear-gradient(135deg, #0a7a9e 0%, #26d6a3 100%);
+    width: 100%;
+    height: 100vh; /* Esto podría causar problemas en pantallas más pequeñas si el contenido es mayor */
+    /* SUGERENCIA: Considera usar min-height en lugar de height para que el body crezca si el contenido lo necesita */
+}
+
+/* Contenedor principal de bienvenida */
+
+.welcome-container {
+    text-align: center; /* Centra el contenido horizontalmente */
+    background-color: #fff; /* Fondo blanco para contraste */
+    padding: clamp(1.2rem, 5vw, 3rem); /* Padding responsivo: mínimo 1.2rem, máximo 3rem, escala con el viewport */
+    border-radius: 1.2rem; /* Bordes ligeramente más redondeados para suavidad visual */
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.13); /* Sombra más suave y profunda para mayor elevación */
+    opacity: 0; /* Inicialmente oculto para animación de entrada */
+    transform: translateY(24px); /* Ligeramente más desplazado para animación */
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Transición suave y natural */
+    max-width: 480px; /* Limita el ancho máximo para mejor legibilidad en pantallas grandes */
+    width: 100%; /* Ocupa todo el ancho disponible */
+    margin: 0 1.2rem; /* Margen horizontal ligeramente mayor para separación en móviles */
+    /* 
+        Mejoras realizadas:
+        - Padding y border-radius aumentados para mayor suavidad y responsividad.
+        - Sombra ajustada para mayor profundidad.
+        - Transición mejorada con cubic-bezier para animación más fluida.
+        - max-width fijo para evitar que el contenedor sea demasiado ancho en pantallas grandes.
+        - Comentarios agregados para claridad.
+    */
+}
+
+/* Estilos del logo */
+.logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    /* SUGERENCIA PARA RESPONSIVE: Considera ajustar el width en pantallas más pequeñas */
+}
+
+/* Estilos del título */
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #000000;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    /* SUGERENCIA PARA RESPONSIVE: Considera ajustar el font-size en pantallas más pequeñas */
+}
+
+/* Estilos del botón */
+.start-button {
+    background-color: #6ad1e1;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.5s ease, transform 0.5s ease, transform 0.3s ease;
+    /* SUGERENCIA PARA RESPONSIVE: Considera ajustar el padding y font-size en pantallas más pequeñas */
+}
+
+.start-button:hover {
+    background-color: #8680e9;
+    transform: scale(1.05);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.start-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(134, 128, 233, 0.5);
+}
+
+/* Estilos para hacerlo responsive - Media Queries */
+/* Estos estilos se aplicarán cuando el ancho máximo de la pantalla sea 768px (típicamente tablets) */
+@media (max-width: 768px) {
+    .welcome-container {
+        padding: 1.5rem; /* Reduce el padding en pantallas más pequeñas */
+    }
+
+    .logo {
+        width: 120px; /* Reduce el tamaño del logo */
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Reduce el tamaño de la fuente del título */
+    }
+
+    .start-button {
+        font-size: 1rem; /* Reduce el tamaño de la fuente del botón */
+        padding: 0.8rem 1.5rem; /* Reduce el padding del botón */
+    }
+}
+
+/* Estilos para pantallas muy pequeñas (típicamente celulares) */
+@media (max-width: 480px) {
+    .welcome-container {
+        padding: 1rem;
+        border-radius: 0.5rem; /* Reduce el radio del borde */
+    }
+
+    .logo {
+        width: 100px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .start-button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+}
+
+/* Estilos para pantallas grandes (monitores de escritorio grandes) */
+@media (min-width: 1200px) {
+    .welcome-container {
+        max-width: 600px; /* Limita el ancho máximo del contenedor en pantallas grandes */
+        padding: 3rem;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .start-button {
+        font-size: 1.4rem;
+        padding: 1.2rem 2.5rem;
+    }
+}
+
+/* Estilos al cargar la página (mostrados) */
+body.loaded .welcome-container,
+body.loaded .logo,
+body.loaded h1,
+body.loaded .start-button {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+}
+
+

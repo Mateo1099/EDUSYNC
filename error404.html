@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada - EduSync</title>
+    <link rel="stylesheet" href="styles/error404.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="error-container">
+        <!-- Animación de fondo -->
+        <div class="background-animation">
+            <div class="floating-icon"><i class="fas fa-book"></i></div>
+            <div class="floating-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="floating-icon"><i class="fas fa-pencil-alt"></i></div>
+            <div class="floating-icon"><i class="fas fa-calculator"></i></div>
+            <div class="floating-icon"><i class="fas fa-microscope"></i></div>
+            <div class="floating-icon"><i class="fas fa-globe"></i></div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="error-content">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="assets/images/logo.png" alt="EduSync Logo" class="logo" onerror="this.style.display='none'">
+                <h1 class="logo-text">EduSync</h1>
+            </div>
+
+            <!-- Error 404 -->
+            <div class="error-number">
+                <span class="four">4</span>
+                <span class="zero">
+                    <i class="fas fa-search"></i>
+                </span>
+                <span class="four">4</span>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div class="error-message">
+                <h2>¡Oops! Página no encontrada</h2>
+                <p>La página que buscas parece haber tomado unas vacaciones educativas. 
+                   No te preocupes, ¡hay muchas otras cosas geniales que puedes explorar!</p>
+            </div>
+
+            <!-- Sugerencias -->
+            <div class="suggestions">
+                <h3>¿Qué puedes hacer?</h3>
+                <div class="suggestion-cards">
+                    <div class="suggestion-card">
+                        <div class="card-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Ir al Inicio</h4>
+                        <p>Regresa a la página principal</p>
+                        <a href="index.html" class="card-link">Ir al inicio</a>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <div class="card-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4>Ver Cursos</h4>
+                        <p>Explora tus materias</p>
+                        <a href="cursos.html" class="card-link">Ver cursos</a>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <div class="card-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4>Mis Tareas</h4>
+                        <p>Revisa tus asignaciones</p>
+                        <a href="tareas.html" class="card-link">Ver tareas</a>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Calificaciones</h4>
+                        <p>Consulta tu progreso</p>
+                        <a href="calificaciones.html" class="card-link">Ver calificaciones</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Búsqueda -->
+            <div class="search-section">
+                <h3>¿Buscas algo específico?</h3>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar en EduSync...">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <span class="suggestion-tag" data-search="matemáticas">Matemáticas</span>
+                    <span class="suggestion-tag" data-search="tareas pendientes">Tareas pendientes</span>
+                    <span class="suggestion-tag" data-search="calificaciones">Calificaciones</span>
+                    <span class="suggestion-tag" data-search="horarios">Horarios</span>
+                    <span class="suggestion-tag" data-search="profesores">Profesores</span>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="quick-links">
+                <h3>Enlaces Rápidos</h3>
+                <div class="links-grid">
+                    <a href="DashboardAlumnos.html" class="quick-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="mensajes.html" class="quick-link">
+                        <i class="fas fa-comments"></i>
+                        Mensajes
+                    </a>
+                    <a href="biblioteca.html" class="quick-link">
+                        <i class="fas fa-book-reader"></i>
+                        Biblioteca
+                    </a>
+                    <a href="horarios.html" class="quick-link">
+                        <i class="fas fa-calendar"></i>
+                        Horarios
+                    </a>
+                    <a href="perfil.html" class="quick-link">
+                        <i class="fas fa-user"></i>
+                        Mi Perfil
+                    </a>
+                    <a href="login.html" class="quick-link">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Iniciar Sesión
+                    </a>
+                </div>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="contact-info">
+                <h3>¿Necesitas ayuda?</h3>
+                <p>Si continúas teniendo problemas, no dudes en contactarnos:</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <span>soporte@edusync.edu</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <span>+52 (55) 1234-5678</span>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <span>Lun - Vie: 8:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de reporte -->
+            <div class="report-section">
+                <button id="reportBtn" class="report-button">
+                    <i class="fas fa-bug"></i>
+                    Reportar problema
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="error-footer">
+            <p>&copy; 2024 EduSync. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#" onclick="showPrivacyPolicy()">Política de Privacidad</a>
+                <a href="#" onclick="showTerms()">Términos de Uso</a>
+                <a href="#" onclick="showHelp()">Ayuda</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de reporte -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reportar Problema</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="problemType">Tipo de problema:</label>
+                        <select id="problemType" required>
+                            <option value="">Selecciona un tipo</option>
+                            <option value="broken-link">Enlace roto</option>
+                            <option value="page-not-found">Página no encontrada</option>
+                            <option value="loading-error">Error de carga</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="problemDescription">Descripción del problema:</label>
+                        <textarea id="problemDescription" rows="4" placeholder="Describe qué estabas intentando hacer cuando ocurrió el problema..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentUrl">URL actual:</label>
+                        <input type="text" id="currentUrl" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Tu email (opcional):</label>
+                        <input type="email" id="userEmail" placeholder="tu@email.com">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="submitReport">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar Reporte
+                </button>
+                <button class="btn-secondary" id="cancelReport">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/error404.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* Estilos específicos de la página de inicio de sesión */
+
+.login-container {
+    background-color: white; /* ¡El fondo blanco está aquí! */
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 300px; /* Ancho base del contenedor */
+    /* SUGERENCIA: Considera usar max-width en lugar de width para que el contenedor no se estire demasiado en pantallas grandes */
+    /* max-width: 400px; */
+    /* SUGERENCIA: Para pantallas muy pequeñas, podrías reducir aún más el padding */
+}
+
+body {
+    /* ... otras propiedades ... */
+    background: linear-gradient(135deg, #5cb85c 0%, #337ab7 100%);
+}
+
+.login-logo {
+    width: 120px; /* Tamaño base del logo */
+    height: auto;
+    margin-bottom: 1.5rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.login-container h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem; /* Tamaño base del título */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: #333;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #aaa;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.login-button {
+    background-color: #6ad1e1;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.2rem; /* Tamaño base del botón */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.login-button:hover {
+    background-color: #8680e9;
+}
+
+.login-links {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.login-links a {
+    margin: 0 0.5rem;
+    color: #0a7a9e;
+    text-decoration: none;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+.password-toggle {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #777;
+}
+
+/* Media queries para adaptabilidad */
+/* Para pantallas con un ancho máximo de 800px (tablets pequeñas o landscape en móviles grandes) */
+@media (max-width: 800px) {
+    .login-container {
+        width: 95%;
+        padding: 2rem;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .login-container h1 {
+        font-size: 2rem;
+    }
+
+    .login-button {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .login-logo {
+        width: 80px;
+    }
+
+    .form-group input {
+        font-size: 1rem;
+        padding: 0.5rem;
+    }
+}
+
+/* Para pantallas con un ancho máximo de 480px (móviles) */
+@media (max-width: 480px) {
+    .login-container {
+        width: 82%;
+        padding: 1.5rem;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .login-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .login-button {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .login-logo {
+        width: 60px;
+    }
+
+    .form-group input {
+        font-size: 0.9rem;
+        padding: 0.4rem;
+    }
+}
+
+/* Para pantallas muy pequeñas (ej. móviles con poco ancho) */
+@media (max-width: 320px) {
+    .login-container {
+        width: 85%;
+        padding: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .login-container h1 {
+        font-size: 1.6rem;
+    }
+
+    .login-button {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .login-logo {
+        width: 50px;
+    }
+
+    .form-group input {
+        font-size: 0.8rem;
+        padding: 0.3rem;
+    }
+}
+

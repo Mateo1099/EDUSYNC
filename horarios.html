@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios - EduSync</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles/horarios.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/logo.png" alt="EduSync Logo" class="logo">
+            <h3>EduSync</h3>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="DashboardAlumnos.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="cursos.html"><i class="fas fa-book"></i> Cursos</a></li>
+            <li><a href="tareas.html"><i class="fas fa-tasks"></i> Tareas</a></li>
+            <li><a href="calificaciones.html"><i class="fas fa-chart-line"></i> Calificaciones</a></li>
+            <li class="active"><a href="horarios.html"><i class="fas fa-calendar-alt"></i> Horarios</a></li>
+            <li><a href="biblioteca.html"><i class="fas fa-book-open"></i> Biblioteca</a></li>
+            <li><a href="eventos.html"><i class="fas fa-calendar-check"></i> Eventos</a></li>
+            <li><a href="mensajes.html"><i class="fas fa-envelope"></i> Mensajes</a></li>
+            <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+            <li><a href="configuraciondeEduSync.html"><i class="fas fa-cog"></i> Configuración</a></li>
+            <li><a href="login.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+        </ul>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1><i class="fas fa-calendar-alt"></i> Horarios</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="exportScheduleBtn">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button class="btn btn-success" id="printScheduleBtn">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros y controles -->
+        <div class="filters-section">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="filter-group">
+                        <label for="semesterFilter">Semestre:</label>
+                        <select id="semesterFilter" class="form-select">
+                            <option value="actual">Semestre Actual</option>
+                            <option value="2024-1">2024-1</option>
+                            <option value="2023-2">2023-2</option>
+                            <option value="2023-1">2023-1</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-group">
+                        <label for="viewType">Vista:</label>
+                        <select id="viewType" class="form-select">
+                            <option value="semanal">Semanal</option>
+                            <option value="diaria">Diaria</option>
+                            <option value="mensual">Mensual</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-group">
+                        <label for="courseFilter">Curso:</label>
+                        <select id="courseFilter" class="form-select">
+                            <option value="todos">Todos los cursos</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="ciencias">Ciencias</option>
+                            <option value="historia">Historia</option>
+                            <option value="literatura">Literatura</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-group">
+                        <label for="weekNavigation">Semana:</label>
+                        <div class="week-navigation">
+                            <button id="prevWeek" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="currentWeek">Semana del 18-24 Nov</span>
+                            <button id="nextWeek" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de horarios -->
+        <div class="schedule-summary">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalHours">32</h3>
+                            <p>Horas Semanales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalSubjects">8</h3>
+                            <p>Materias</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalTeachers">6</h3>
+                            <p>Profesores</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalRooms">5</h3>
+                            <p>Aulas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horario principal -->
+        <div class="schedule-container">
+            <div class="schedule-header">
+                <h2>Horario Semanal</h2>
+                <div class="schedule-legend">
+                    <span class="legend-item matematicas">Matemáticas</span>
+                    <span class="legend-item ciencias">Ciencias</span>
+                    <span class="legend-item historia">Historia</span>
+                    <span class="legend-item literatura">Literatura</span>
+                    <span class="legend-item educacion-fisica">Ed. Física</span>
+                    <span class="legend-item arte">Arte</span>
+                </div>
+            </div>
+
+            <div class="schedule-grid" id="scheduleGrid">
+                <!-- El horario se generará dinámicamente con JavaScript -->
+            </div>
+        </div>
+
+        <!-- Vista diaria -->
+        <div class="daily-view" id="dailyView" style="display: none;">
+            <div class="daily-header">
+                <h2 id="dailyDate">Lunes, 18 de Noviembre</h2>
+                <div class="daily-navigation">
+                    <button id="prevDay" class="btn btn-outline-primary">
+                        <i class="fas fa-chevron-left"></i> Día Anterior
+                    </button>
+                    <button id="nextDay" class="btn btn-outline-primary">
+                        Día Siguiente <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="daily-schedule" id="dailySchedule">
+                <!-- El horario diario se generará dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Próximas clases -->
+        <div class="upcoming-classes">
+            <h3><i class="fas fa-clock"></i> Próximas Clases</h3>
+            <div class="classes-list" id="upcomingClassesList">
+                <!-- Las próximas clases se generarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Recordatorios -->
+        <div class="reminders-section">
+            <h3><i class="fas fa-bell"></i> Recordatorios</h3>
+            <div class="reminders-list" id="remindersList">
+                <!-- Los recordatorios se generarán dinámicamente -->
+            </div>
+            <button class="btn btn-outline-primary" id="addReminderBtn">
+                <i class="fas fa-plus"></i> Agregar Recordatorio
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal para detalles de clase -->
+    <div class="modal fade" id="classDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalles de la Clase</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="class-info">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <label>Materia:</label>
+                                    <span id="modalSubject"></span>
+                                </div>
+                                <div class="info-group">
+                                    <label>Profesor:</label>
+                                    <span id="modalTeacher"></span>
+                                </div>
+                                <div class="info-group">
+                                    <label>Aula:</label>
+                                    <span id="modalRoom"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <label>Horario:</label>
+                                    <span id="modalTime"></span>
+                                </div>
+                                <div class="info-group">
+                                    <label>Duración:</label>
+                                    <span id="modalDuration"></span>
+                                </div>
+                                <div class="info-group">
+                                    <label>Tipo:</label>
+                                    <span id="modalType"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="class-description">
+                            <label>Descripción:</label>
+                            <p id="modalDescription"></p>
+                        </div>
+                        <div class="class-materials">
+                            <label>Materiales Necesarios:</label>
+                            <ul id="modalMaterials"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" id="addToCalendarBtn">
+                        <i class="fas fa-calendar-plus"></i> Agregar al Calendario
+                    </button>
+                    <button type="button" class="btn btn-outline-warning" id="setReminderBtn">
+                        <i class="fas fa-bell"></i> Establecer Recordatorio
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar recordatorio -->
+    <div class="modal fade" id="addReminderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Recordatorio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reminderForm">
+                        <div class="mb-3">
+                            <label for="reminderTitle" class="form-label">Título:</label>
+                            <input type="text" class="form-control" id="reminderTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reminderDate" class="form-label">Fecha:</label>
+                            <input type="date" class="form-control" id="reminderDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reminderTime" class="form-label">Hora:</label>
+                            <input type="time" class="form-control" id="reminderTime" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reminderType" class="form-label">Tipo:</label>
+                            <select class="form-select" id="reminderType" required>
+                                <option value="">Seleccionar tipo</option>
+                                <option value="examen">Examen</option>
+                                <option value="tarea">Entrega de Tarea</option>
+                                <option value="proyecto">Proyecto</option>
+                                <option value="evento">Evento Especial</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reminderDescription" class="form-label">Descripción:</label>
+                            <textarea class="form-control" id="reminderDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="saveReminderBtn">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script src="scripts/horarios.js"></script>
+</body>
+</html>

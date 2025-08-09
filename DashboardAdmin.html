@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSync - DashBoard Administrador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/DashBoardAdmin.css">
+    <style>
+        .sidebar {
+            width: 220px;
+            position: fixed;
+            height: 100%;
+            background: #343a40;
+            color: #fff;
+            padding-top: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            color: #fff;
+            padding: 12px 20px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #495057;
+        }
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+        .user-info {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .user-info i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>EduSync</h2>
+        <a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Panel Principal</a>
+        <a href="#"><i class="fas fa-users-cog"></i> Gestión de Usuarios</a>
+        <a href="#"><i class="fas fa-chalkboard-teacher"></i> Gestión de Profesores</a>
+        <a href="#"><i class="fas fa-user-graduate"></i> Gestión de Alumnos</a>
+        <a href="#"><i class="fas fa-book"></i> Gestión de Cursos</a>
+        <a href="#"><i class="fas fa-calendar-alt"></i> Calendario</a>
+        <a href="#"><i class="fas fa-bell"></i> Notificaciones</a>
+        <a href="#"><i class="fas fa-chart-line"></i> Estadísticas</a>
+        <a href="#"><i class="fas fa-cogs"></i> Configuración</a>
+        <a href="#"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="user-info">
+            <i class="fas fa-user-shield"></i> Administrador | <a href="#"><i class="fas fa-sign-out-alt"></i> Salir</a>
+        </div>
+        <h1>Panel de Administración</h1>
+        <p>Bienvenido al panel de administración de EduSync. Aquí puedes gestionar todos los aspectos de la plataforma.</p>
+
+        <!-- Cards Section -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-users"></i> Usuarios</h5>
+                        <p class="card-text">Total: 850</p>
+                        <a href="#" class="btn btn-light btn-sm">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-book"></i> Cursos</h5>
+                        <p class="card-text">Activos: 25</p>
+                        <a href="#" class="btn btn-light btn-sm">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-exclamation-circle"></i> Reportes</h5>
+                        <p class="card-text">Pendientes: 2</p>
+                        <a href="#" class="btn btn-light btn-sm">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-bell"></i> Notificaciones</h5>
+                        <p class="card-text">Nuevas: 5</p>
+                        <a href="#" class="btn btn-light btn-sm">Ver detalles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <h2>Últimos Registros de Usuarios</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Rol</th>
+                    <th>Fecha de Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Jorge Rolando Pardo Morales</td>
+                    <td>Profesor</td>
+                    <td>2025-03-01</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Mateo Trujillo Estrada</td>
+                    <td>Alumno(a)</td>
+                    <td>2025-04-02</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Diana Fernada Estrada</td>
+                    <td>Padre de Familia</td>
+                    <td>2025-04-03</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

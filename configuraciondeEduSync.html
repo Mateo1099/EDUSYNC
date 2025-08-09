@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de EduSync</title>
+    <link rel="stylesheet" href="styles/configuraciondeEduSync.css">
+</head>
+<body>
+    <header>
+        <h1>Configuración de EduSync</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Apariencia Visual</h2>
+            <div class="setting-item">
+                <label for="tema">Tema:</label>
+                <select id="tema">
+                    <option value="claro">Modo Claro</option>
+                    <option value="oscuro">Modo Oscuro</option>
+                    <option value="alto-contraste">Alto Contraste</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="tamano-fuente">Tamaño de Fuente:</label>
+                <select id="tamano-fuente">
+                    <option value="pequeno">Pequeño</option>
+                    <option value="mediano">Mediano</option>
+                    <option value="grande">Grande</option>
+                    <option value="extra-grande">Extra Grande</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="fuente">Fuente:</label>
+                <select id="fuente">
+                    <option value="default">Predeterminada</option>
+                    <option value="arial">Arial</option>
+                    <option value="open-dyslexic">Open Dyslexic</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="times-new-roman">Times New Roman</option>
+                </select>
+            </div>
+        </section>
+
+        <section>
+            <h2>Accesibilidad</h2>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="lector-pantalla">
+                    Activar lector de pantalla
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="descripcion-imagenes">
+                    Activar descripción de imágenes (alt text)
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="simplificar-contenido">
+                    Activar modo lectura (simplificar contenido)
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="teclado-navegable">
+                    Activar navegación por teclado
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="modo-daltonico">
+                    Activar modo daltónico
+                </label>
+            </div>
+        </section>
+
+        <section>
+            <h2>Personalización de Contenido</h2>
+            <div class="setting-item">
+                <label for="idioma">Idioma:</label>
+                <select id="idioma">
+                    <option value="es">Español</option>
+                    <option value="en">Inglés</option>
+                    <option value="otros">Otros</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="subtitulos">
+                    Activar subtítulos/transcripciones
+                </label>
+            </div>
+            <div class="setting-item">
+                <label for="velocidad-video">Velocidad de Video:</label>
+                <select id="velocidad-video">
+                    <option value="0.5">0.5x</option>
+                    <option value="1">1x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                </select>
+            </div>
+        </section>
+
+        <section>
+            <h2>Funcionalidades Interactivas</h2>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="notificaciones-app">
+                    Recibir notificaciones de la aplicación
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="notificaciones-email">
+                    Recibir correos electrónicos
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="modo-offline">
+                    Activar modo offline
+                </label>
+            </div>
+            <div class="setting-item">
+                <label for="vista-cursos">Organización Visual:</label>
+                <select id="vista-cursos">
+                    <option value="cuadricula">Vista de Cuadrícula</option>
+                    <option value="lista">Vista de Lista</option>
+                </select>
+            </div>
+        </section>
+
+        <section>
+            <h2>Seguridad y Privacidad</h2>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="verificacion-dos-pasos">
+                    Activar verificación en dos pasos
+                </label>
+                <button id="configurar-2fa" class="config-button">Configurar</button>
+            </div>
+            <div class="setting-item">
+                <label for="visibilidad-perfil">Visibilidad de Perfil:</label>
+                <select id="visibilidad-perfil">
+                    <option value="publico">Público</option>
+                    <option value="solo-profesores">Solo Profesores</option>
+                    <option value="privado">Privado</option>
+                </select>
+            </div>
+        </section>
+
+        <section>
+            <h2>Adaptación Cognitiva</h2>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="temporizador-pomodoro">
+                    Activar temporizador Pomodoro
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="diccionario-rapido">
+                    Activar diccionario rápido
+                </label>
+            </div>
+        </section>
+
+        <button type="submit" id="guardar-config">Guardar Configuración</button>
+    </main>
+    <script src="scripts/configuraciondeEduSync.js"></script></body>
+</html>

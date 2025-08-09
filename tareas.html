@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas - EduSync</title>
+    <link rel="stylesheet" href="styles/tareas.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>EduSync</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="DashboardAlumnos.html">Inicio</a></li>
+                <li><a href="cursos.html">Mis Cursos</a></li>
+                <li class="active"><a href="tareas.html">Tareas</a></li>
+                <li><a href="calificaciones.html">Calificaciones</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="horarios.html">Horarios</a></li>
+                <li><a href="biblioteca.html">Biblioteca</a></li>
+                <li><a href="login.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <header class="page-header">
+            <h1><i class="fas fa-tasks"></i> Mis Tareas</h1>
+            <p>Gestiona tus asignaciones y entrega tus trabajos a tiempo</p>
+            <button class="add-task-btn" id="addTaskBtn">
+                <i class="fas fa-plus"></i> Nueva Tarea
+            </button>
+        </header>
+
+        <!-- Resumen de tareas -->
+        <section class="tasks-summary">
+            <div class="summary-card urgent">
+                <div class="summary-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Urgentes</h3>
+                    <p class="summary-number" id="urgentCount">3</p>
+                    <span class="summary-subtitle">Vencen hoy</span>
+                </div>
+            </div>
+            <div class="summary-card pending">
+                <div class="summary-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Pendientes</h3>
+                    <p class="summary-number" id="pendingCount">8</p>
+                    <span class="summary-subtitle">Por entregar</span>
+                </div>
+            </div>
+            <div class="summary-card completed">
+                <div class="summary-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Completadas</h3>
+                    <p class="summary-number" id="completedCount">15</p>
+                    <span class="summary-subtitle">Este mes</span>
+                </div>
+            </div>
+            <div class="summary-card average">
+                <div class="summary-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Promedio</h3>
+                    <p class="summary-number" id="averageGrade">8.7</p>
+                    <span class="summary-subtitle">Calificación</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros y vista -->
+        <section class="controls-section">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="pending">Pendientes</button>
+                <button class="filter-btn" data-filter="completed">Completadas</button>
+                <button class="filter-btn" data-filter="overdue">Atrasadas</button>
+            </div>
+            <div class="view-controls">
+                <select id="sortBy">
+                    <option value="dueDate">Fecha de entrega</option>
+                    <option value="subject">Materia</option>
+                    <option value="priority">Prioridad</option>
+                    <option value="status">Estado</option>
+                </select>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="view-btn" data-view="calendar">
+                        <i class="fas fa-calendar"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista de lista de tareas -->
+        <section class="tasks-container" id="tasksContainer">
+            <div class="tasks-list" id="tasksList">
+                <!-- Las tareas se cargan dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Vista de calendario -->
+        <section class="calendar-container" id="calendarContainer" style="display: none;">
+            <div class="calendar-header">
+                <button class="calendar-nav" id="prevMonth">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h3 id="currentMonth">Marzo 2024</h3>
+                <button class="calendar-nav" id="nextMonth">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- El calendario se genera dinámicamente -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para detalles de tarea -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Detalles de la Tarea</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="task-details">
+                    <div class="task-info">
+                        <h3 id="taskTitle"></h3>
+                        <p class="task-subject">
+                            <i class="fas fa-book"></i>
+                            <span id="taskSubject"></span>
+                        </p>
+                        <p class="task-teacher">
+                            <i class="fas fa-user"></i>
+                            <span id="taskTeacher"></span>
+                        </p>
+                        <p class="task-due-date">
+                            <i class="fas fa-calendar"></i>
+                            <span id="taskDueDate"></span>
+                        </p>
+                        <div class="task-priority">
+                            <i class="fas fa-flag"></i>
+                            <span id="taskPriority"></span>
+                        </div>
+                    </div>
+                    <div class="task-description">
+                        <h4>Descripción</h4>
+                        <p id="taskDescription"></p>
+                    </div>
+                    <div class="task-requirements">
+                        <h4>Requisitos</h4>
+                        <ul id="taskRequirements"></ul>
+                    </div>
+                    <div class="task-attachments">
+                        <h4>Archivos Adjuntos</h4>
+                        <div id="taskAttachments"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="submitTask">
+                    <i class="fas fa-upload"></i> Entregar Tarea
+                </button>
+                <button class="btn-secondary" id="downloadResources">
+                    <i class="fas fa-download"></i> Descargar Recursos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para subir tarea -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Entregar Tarea</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="taskComment">Comentarios (opcional)</label>
+                        <textarea id="taskComment" placeholder="Agrega comentarios sobre tu entrega..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskFiles">Archivos</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+                            <input type="file" id="taskFiles" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                        </div>
+                        <div class="uploaded-files" id="uploadedFiles"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="confirmUpload">
+                    <i class="fas fa-check"></i> Confirmar Entrega
+                </button>
+                <button class="btn-secondary" id="cancelUpload">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/tareas.js"></script>
+</body>
+</html>

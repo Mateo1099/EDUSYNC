@@ -1,0 +1,27 @@
+/* Estilos personalizados */
+body {
+    background-color: #f8fafc;
+}
+.dashboard-header {
+    background: #2563eb;
+    color: #fff;
+    padding: 1.5rem 0;
+}
+.dashboard-header img {
+    height: 48px;
+    margin-right: 1rem;
+}
+.child-card {
+    transition: box-shadow 0.2s;
+}
+.child-card:hover {
+    box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+}
+.calendar-day.today {
+    background: #2563eb;
+    color: #fff;
+    border-radius: 50%;
+}
+.quick-action-btn {
+    min-width: 120px;
+}

@@ -1,0 +1,94 @@
+<!--
+DashboardAlumnos.html
+Dashboard para alumnos con estructura HTML, comentarios explicativos y referencias a archivos CSS y JS externos.
+Copia el CSS y JS en archivos separados como se indica en los comentarios.
+-->
+
+<!DOCTYPE html> <!-- Define el tipo de documento HTML5 -->
+<html lang="es"> <!-- Idioma del documento: español -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design -->
+    <title>Dashboard Alumno | EduSync</title> <!-- Título de la pestaña -->
+    <!-- Enlaza tu archivo CSS externo aquí -->
+    <link rel="stylesheet" href="styles/DashboardAlumnos.css"> <!-- Archivo CSS externo -->
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar"> <!-- Barra lateral -->
+        <div class="sidebar-header">
+            <h2>EduSync</h2> <!-- Logo o nombre de la app -->
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="DashboardAlumno.html">Inicio</a></li> <!-- Opción activa -->
+                <li><a href="cursos.html">Mis Cursos</a></li> <!-- Enlace a cursos -->
+                <li><a href="tareas.html">Tareas</a></li> <!-- Enlace a tareas -->
+                <li><a href="calificaciones.html">Calificaciones</a></li> <!-- Enlace a calificaciones -->
+                <li><a href="mensajes.html">Mensajes</a></li> <!-- Enlace a mensajes -->
+                <li><a href="perfil.html">Perfil</a></li> <!-- Enlace a perfil -->
+                <li><a href="login.html" id="logout-btn">Cerrar sesión</a></li> <!-- Enlace para cerrar sesión -->
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content"> <!-- Contenedor principal -->
+        <!-- Encabezado con bienvenida y foto de perfil -->
+        <header class="Dashboard-header">
+            <div>
+                <h1>Bienvenido, <span id="studentName">Alumno</span></h1> <!-- Nombre del alumno -->
+                <p>¡Listo para aprender y crecer,vamos a ello!</p> <!-- Mensaje de bienvenida -->
+            </div>
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil" class="profile-pic"> <!-- Foto de perfil -->
+        </header>
+
+        <!-- Sección de resumen rápido -->
+        <section class="quick-stats"> <!-- Estadísticas rápidas -->
+            <div class="stat-card">
+                <h3>Cursos activos</h3>
+                <p id="activeCourses">3</p> <!-- Número de cursos activos -->
+            </div>
+            <div class="stat-card">
+                <h3>Tareas pendientes</h3>
+                <p id="pendingTasks">2</p> <!-- Número de tareas pendientes -->
+            </div>
+            <div class="stat-card">
+                <h3>Promedio</h3>
+                <p id="averageGrade">8.7</p> <!-- Promedio del alumno -->
+            </div>
+        </section>
+
+        <!-- Sección de cursos -->
+        <section class="courses-section">
+            <h2>Mis Cursos</h2> <!-- Título de la sección -->
+            <div class="courses-list" id="coursesList">
+                <!-- Los cursos se llenan dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- Sección de tareas próximas -->
+        <section class="tasks-section">
+            <h2>Próximas Tareas</h2> <!-- Título de la sección -->
+            <table class="tasks-table" id="tasksTable">
+                <thead>
+                    <tr>
+                        <th>Materia</th> <!-- Columna de materia -->
+                        <th>Tarea</th> <!-- Columna de tarea -->
+                        <th>Fecha de entrega</th> <!-- Columna de fecha -->
+                        <th>Estado</th> <!-- Columna de estado -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las tareas se llenan dinámicamente con JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Enlaza tu archivo JS externo aquí -->
+    <script src="scripts/DashboardAlumnos.js"></script>
+</body>
+</html>
+
+

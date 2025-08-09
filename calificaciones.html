@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificaciones - EduSync</title>
+    <link rel="stylesheet" href="styles/calificaciones.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>EduSync</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="DashboardAlumnos.html">Inicio</a></li>
+                <li><a href="cursos.html">Mis Cursos</a></li>
+                <li><a href="tareas.html">Tareas</a></li>
+                <li class="active"><a href="calificaciones.html">Calificaciones</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="login.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <header class="page-header">
+            <h1><i class="fas fa-chart-line"></i> Mis Calificaciones</h1>
+            <p>Consulta tu rendimiento académico por materia</p>
+        </header>
+
+        <!-- Resumen general -->
+        <section class="grades-summary">
+            <div class="summary-card">
+                <h3>Promedio General</h3>
+                <div class="grade-display">8.7</div>
+                <span class="grade-status excellent">Excelente</span>
+            </div>
+            <div class="summary-card">
+                <h3>Materias Aprobadas</h3>
+                <div class="grade-display">5</div>
+                <span class="grade-status good">de 6</span>
+            </div>
+            <div class="summary-card">
+                <h3>Materias en Riesgo</h3>
+                <div class="grade-display">1</div>
+                <span class="grade-status warning">Matemáticas</span>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="filters">
+            <div class="filter-group">
+                <label for="periodo">Período:</label>
+                <select id="periodo">
+                    <option value="actual">Período Actual</option>
+                    <option value="anterior">Período Anterior</option>
+                    <option value="todos">Todos los Períodos</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="materia">Materia:</label>
+                <select id="materia">
+                    <option value="todas">Todas las Materias</option>
+                    <option value="matematicas">Matemáticas</option>
+                    <option value="espanol">Español</option>
+                    <option value="ciencias">Ciencias</option>
+                    <option value="historia">Historia</option>
+                    <option value="ingles">Inglés</option>
+                    <option value="educacion-fisica">Educación Física</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Tabla de calificaciones -->
+        <section class="grades-table-section">
+            <h2>Detalle de Calificaciones</h2>
+            <div class="table-container">
+                <table class="grades-table" id="gradesTable">
+                    <thead>
+                        <tr>
+                            <th>Materia</th>
+                            <th>Evaluación</th>
+                            <th>Fecha</th>
+                            <th>Calificación</th>
+                            <th>Peso</th>
+                            <th>Estado</th>
+                            <th>Comentarios</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Las calificaciones se cargan dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Gráfico de progreso -->
+        <section class="progress-chart">
+            <h2>Progreso por Materia</h2>
+            <div class="chart-container" id="progressChart">
+                <!-- Gráfico simple con barras CSS -->
+                <div class="subject-progress">
+                    <span class="subject-name">Matemáticas</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%;" data-grade="6.5"></div>
+                    </div>
+                    <span class="grade-value">6.5</span>
+                </div>
+                <div class="subject-progress">
+                    <span class="subject-name">Español</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%;" data-grade="9.0"></div>
+                    </div>
+                    <span class="grade-value">9.0</span>
+                </div>
+                <div class="subject-progress">
+                    <span class="subject-name">Ciencias</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;" data-grade="8.5"></div>
+                    </div>
+                    <span class="grade-value">8.5</span>
+                </div>
+                <div class="subject-progress">
+                    <span class="subject-name">Historia</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%;" data-grade="8.8"></div>
+                    </div>
+                    <span class="grade-value">8.8</span>
+                </div>
+                <div class="subject-progress">
+                    <span class="subject-name">Inglés</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%;" data-grade="9.2"></div>
+                    </div>
+                    <span class="grade-value">9.2</span>
+                </div>
+                <div class="subject-progress">
+                    <span class="subject-name">Ed. Física</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%;" data-grade="9.5"></div>
+                    </div>
+                    <span class="grade-value">9.5</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/calificaciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes - EduSync</title>
+    <link rel="stylesheet" href="styles/mensajes.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>EduSync</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="DashboardAlumnos.html">Inicio</a></li>
+                <li><a href="cursos.html">Mis Cursos</a></li>
+                <li><a href="tareas.html">Tareas</a></li>
+                <li><a href="calificaciones.html">Calificaciones</a></li>
+                <li class="active"><a href="mensajes.html">Mensajes</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="horarios.html">Horarios</a></li>
+                <li><a href="biblioteca.html">Biblioteca</a></li>
+                <li><a href="login.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <div class="messages-container">
+            <!-- Panel izquierdo - Lista de conversaciones -->
+            <div class="conversations-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-comments"></i> Mensajes</h2>
+                    <button class="new-message-btn" id="newMessageBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Búsqueda de conversaciones -->
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchConversations" placeholder="Buscar conversaciones...">
+                </div>
+
+                <!-- Filtros de mensajes -->
+                <div class="message-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="unread">No leídos</button>
+                    <button class="filter-btn" data-filter="teachers">Profesores</button>
+                    <button class="filter-btn" data-filter="students">Estudiantes</button>
+                </div>
+
+                <!-- Lista de conversaciones -->
+                <div class="conversations-list" id="conversationsList">
+                    <!-- Las conversaciones se cargan dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Panel derecho - Chat activo -->
+            <div class="chat-panel">
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-info">
+                        <div class="contact-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3 id="contactName">Selecciona una conversación</h3>
+                            <p id="contactStatus">Para comenzar a chatear</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" id="videoCallBtn" title="Videollamada">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="action-btn" id="voiceCallBtn" title="Llamada">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="action-btn" id="moreOptionsBtn" title="Más opciones">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Área de mensajes -->
+                <div class="messages-area" id="messagesArea">
+                    <div class="no-conversation">
+                        <i class="fas fa-comments"></i>
+                        <h3>Bienvenido a Mensajes</h3>
+                        <p>Selecciona una conversación para comenzar a chatear</p>
+                    </div>
+                </div>
+
+                <!-- Área de escritura -->
+                <div class="message-input-area" id="messageInputArea" style="display: none;">
+                    <div class="input-container">
+                        <button class="attachment-btn" id="attachmentBtn" title="Adjuntar archivo">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <div class="text-input-container">
+                            <textarea id="messageInput" placeholder="Escribe un mensaje..." rows="1"></textarea>
+                            <button class="emoji-btn" id="emojiBtn" title="Emojis">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                        </div>
+                        <button class="send-btn" id="sendBtn" title="Enviar">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para nuevo mensaje -->
+    <div class="modal" id="newMessageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuevo Mensaje</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="newMessageForm">
+                    <div class="form-group">
+                        <label for="recipient">Para:</label>
+                        <div class="recipient-input">
+                            <input type="text" id="recipient" placeholder="Buscar contacto...">
+                            <div class="suggestions" id="recipientSuggestions"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Asunto:</label>
+                        <input type="text" id="subject" placeholder="Asunto del mensaje">
+                    </div>
+                    <div class="form-group">
+                        <label for="messageContent">Mensaje:</label>
+                        <textarea id="messageContent" placeholder="Escribe tu mensaje aquí..." rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachments">Archivos adjuntos:</label>
+                        <div class="file-upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+                            <input type="file" id="attachments" multiple>
+                        </div>
+                        <div class="attached-files" id="attachedFiles"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="sendNewMessage">
+                    <i class="fas fa-paper-plane"></i> Enviar
+                </button>
+                <button class="btn-secondary" id="saveDraft">
+                    <i class="fas fa-save"></i> Guardar Borrador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para archivos adjuntos -->
+    <div class="modal" id="attachmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adjuntar Archivo</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="attachment-options">
+                    <div class="attachment-option" data-type="file">
+                        <i class="fas fa-file"></i>
+                        <span>Archivo</span>
+                    </div>
+                    <div class="attachment-option" data-type="image">
+                        <i class="fas fa-image"></i>
+                        <span>Imagen</span>
+                    </div>
+                    <div class="attachment-option" data-type="document">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documento</span>
+                    </div>
+                    <div class="attachment-option" data-type="link">
+                        <i class="fas fa-link"></i>
+                        <span>Enlace</span>
+                    </div>
+                </div>
+                <input type="file" id="fileInput" style="display: none;" multiple>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de emojis -->
+    <div class="emoji-panel" id="emojiPanel" style="display: none;">
+        <div class="emoji-categories">
+            <button class="emoji-category active" data-category="smileys">😀</button>
+            <button class="emoji-category" data-category="people">👋</button>
+            <button class="emoji-category" data-category="nature">🌱</button>
+            <button class="emoji-category" data-category="food">🍎</button>
+            <button class="emoji-category" data-category="activities">⚽</button>
+            <button class="emoji-category" data-category="travel">🚗</button>
+            <button class="emoji-category" data-category="objects">💡</button>
+            <button class="emoji-category" data-category="symbols">❤️</button>
+        </div>
+        <div class="emoji-grid" id="emojiGrid">
+            <!-- Los emojis se cargan dinámicamente -->
+        </div>
+    </div>
+
+    <script src="scripts/mensajes.js"></script>
+</body>
+</html>

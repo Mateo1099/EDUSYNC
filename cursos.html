@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Cursos - EduSync</title>
+    <link rel="stylesheet" href="styles/cursos.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>EduSync</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="DashboardAlumnos.html">Inicio</a></li>
+                <li class="active"><a href="cursos.html">Mis Cursos</a></li>
+                <li><a href="tareas.html">Tareas</a></li>
+                <li><a href="calificaciones.html">Calificaciones</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="horarios.html">Horarios</a></li>
+                <li><a href="biblioteca.html">Biblioteca</a></li>
+                <li><a href="login.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <header class="page-header">
+            <h1><i class="fas fa-book"></i> Mis Cursos</h1>
+            <p>Gestiona tus materias y accede a los recursos de aprendizaje</p>
+        </header>
+
+        <!-- Filtros y búsqueda -->
+        <section class="filters-section">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchCourses" placeholder="Buscar cursos...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="active">Activos</button>
+                <button class="filter-btn" data-filter="completed">Completados</button>
+                <button class="filter-btn" data-filter="pending">Pendientes</button>
+            </div>
+        </section>
+
+        <!-- Resumen de cursos -->
+        <section class="courses-summary">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Cursos Activos</h3>
+                    <p class="summary-number">6</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Completados</h3>
+                    <p class="summary-number">12</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Horas Totales</h3>
+                    <p class="summary-number">240</p>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Promedio</h3>
+                    <p class="summary-number">8.7</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de cursos -->
+        <section class="courses-grid" id="coursesGrid">
+            <!-- Los cursos se cargan dinámicamente -->
+        </section>
+
+        <!-- Modal de detalles del curso -->
+        <div class="modal" id="courseModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalCourseTitle">Detalles del Curso</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="course-details">
+                        <div class="course-image">
+                            <img id="modalCourseImage" src="" alt="Imagen del curso">
+                        </div>
+                        <div class="course-info">
+                            <h3 id="modalCourseName"></h3>
+                            <p class="course-teacher">
+                                <i class="fas fa-user"></i>
+                                <span id="modalCourseTeacher"></span>
+                            </p>
+                            <p class="course-schedule">
+                                <i class="fas fa-calendar"></i>
+                                <span id="modalCourseSchedule"></span>
+                            </p>
+                            <p class="course-description" id="modalCourseDescription"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-progress">
+                        <h4>Progreso del Curso</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="modalProgressFill"></div>
+                        </div>
+                        <span class="progress-text" id="modalProgressText">0%</span>
+                    </div>
+
+                    <div class="course-modules">
+                        <h4>Módulos del Curso</h4>
+                        <div class="modules-list" id="modalModulesList">
+                            <!-- Módulos se cargan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="course-resources">
+                        <h4>Recursos</h4>
+                        <div class="resources-list" id="modalResourcesList">
+                            <!-- Recursos se cargan dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" id="accessCourse">
+                        <i class="fas fa-play"></i> Acceder al Curso
+                    </button>
+                    <button class="btn-secondary" id="downloadMaterials">
+                        <i class="fas fa-download"></i> Descargar Materiales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/cursos.js"></script>
+</body>
+</html>

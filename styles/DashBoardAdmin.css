@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+    background-image: linear-gradient(to bottom right, rgb(248, 248, 248), rgb(0, 225, 255));
+    margin: 0; /* Aseguramos que no haya márgenes por defecto */
+}
+
+.sidebar {
+    height: auto; /* La altura se ajusta al contenido */
+    background-color: #343a40;
+    color: white;
+    padding: 20px;
+    position: fixed; /* Mantenemos la barra lateral fija en pantallas grandes */
+    width: 250px;
+    top: 0; /* Aseguramos que empiece desde la parte superior */
+    left: 0; /* Aseguramos que empiece desde la izquierda */
+    overflow-y: auto; /* Permite el scroll si el contenido es muy largo */
+    box-sizing: border-box; /* Incluimos el padding en el ancho */
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin: 10px 0;
+    padding: 10px; /* Añadimos padding para que sea más fácil hacer clic */
+    border-radius: 5px; /* Añadimos un pequeño radio para el hover */
+}
+
+.sidebar a:hover {
+    background-color: #495057;
+    padding-left: 15px; /* Aumentamos el padding al hacer hover */
+}
+
+.content {
+    margin-left: 270px; /* Dejamos espacio para la barra lateral fija */
+    padding: 20px;
+    box-sizing: border-box; /* Incluimos el padding en el ancho */
+}
+
+.card {
+    margin-bottom: 20px;
+    padding: 15px; /* Añadimos un poco de padding a las tarjetas */
+    background-color: white; /* Fondo blanco para las tarjetas */
+    border-radius: 5px; /* Bordes redondeados para las tarjetas */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil para las tarjetas */
+}
+
+/* Media queries para adaptabilidad */
+
+/* Para pantallas más pequeñas (ancho máximo de 768px - tablets) */
+@media (max-width: 768px) {
+    .sidebar {
+        position: static; /* La barra lateral fluye con el contenido */
+        width: 100%; /* Ocupa todo el ancho */
+        height: auto; /* La altura se ajusta al contenido */
+        margin-bottom: 20px; /* Añadimos un margen inferior */
+        overflow-y: visible; /* No necesitamos scroll vertical */
+        display: flex; /* Mostramos los enlaces en línea */
+        flex-direction: row; /* Los enlaces se colocan horizontalmente */
+        justify-content: space-around; /* Espacio entre los enlaces */
+        align-items: center; /* Centramos verticalmente los enlaces */
+        padding: 10px; /* Reducimos el padding */
+    }
+
+    .sidebar a {
+        margin: 0; /* Quitamos los márgenes verticales */
+        padding: 8px 15px; /* Ajustamos el padding */
+        border-radius: 8px; /* Mantenemos el radio */
+    }
+
+    .sidebar a:hover {
+        padding-left: 15px; /* Mantenemos el efecto hover */
+    }
+
+    .content {
+        margin-left: 0; /* El contenido ocupa todo el ancho */
+        padding: 15px; /* Reducimos el padding del contenido */
+    }
+
+    .card {
+        padding: 10px; /* Reducimos el padding de las tarjetas */
+    }
+}
+
+/* Para pantallas aún más pequeñas (ancho máximo de 480px - móviles) */
+@media (max-width: 480px) {
+    .sidebar {
+        flex-direction: column; /* Los enlaces se apilan verticalmente */
+        align-items: stretch; /* Los enlaces ocupan todo el ancho */
+        padding: 10px;
+    }
+
+    .sidebar a {
+        margin: 5px 0; /* Reducimos el margen vertical */
+        padding: 10px; /* Mantenemos el padding */
+        border-radius: 5px;
+        text-align: center; /* Centramos el texto de los enlaces */
+    }
+
+    .sidebar a:hover {
+        padding-left: 10px; /* Restauramos el padding-left */
+    }
+
+    .content {
+        padding: 10px; /* Reducimos aún más el padding del contenido */
+    }
+
+    .card {
+        padding: 8px; /* Reducimos aún más el padding de las tarjetas */
+    }
+}
